@@ -1,7 +1,7 @@
 """PEP hỏi PDP (OPA) trước mỗi tool-call (phần 3).
 
 Khởi động PDP:   opa run --server --addr 127.0.0.1:8181 ./policy
-Thử:             python pep.py
+Thử:             python3 pep.py
 """
 import json
 import urllib.request

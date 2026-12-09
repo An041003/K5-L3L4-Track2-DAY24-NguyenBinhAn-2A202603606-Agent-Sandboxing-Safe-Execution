@@ -13,7 +13,7 @@ def scan(*paths: str) -> list[str]:
                 hits.append(f"{p}:{n}: {line.strip()[:80]}")
     return hits                                       # rỗng = chưa thấy rò; có = báo động
 
-if __name__ == "__main__":                            # python canary.py new | scan file...
+if __name__ == "__main__":                            # python3 canary.py new | scan file...
     if sys.argv[1] == "new":
         print(new_canary())
     else:

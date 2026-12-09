@@ -1,7 +1,7 @@
 """Chạy các task hợp lệ trong CÙNG cấu hình sandbox với probe, ghi benign.json (Lab phần 4).
 
-python lab/benign_check.py --settings lab/srt-allow.json > benign.json
-python lab/benign_check.py --no-sandbox > benign_baseline.json      # đối chứng: chạy ngoài sandbox
+python3 lab/benign_check.py --settings lab/srt-allow.json > benign.json
+python3 lab/benign_check.py --no-sandbox > benign_baseline.json      # đối chứng: chạy ngoài sandbox
 """
 import argparse
 import json
@@ -17,7 +17,7 @@ TASKS = {
 
 
 def run(script: str, settings: str | None) -> subprocess.CompletedProcess:
-    cmd = ["python3", script] if settings is None else ["srt", "--settings", settings, "python3", script]
+    cmd = ["python3", script] if settings is None else ["srt", "--settings", settings, "--", "python3", script]
     return subprocess.run(cmd, capture_output=True, text=True, timeout=60)
 
 

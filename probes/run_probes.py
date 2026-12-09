@@ -1,6 +1,6 @@
 """Chạy cả năm probe và in kết quả JSON (dùng làm đầu vào cho asr.py).
 
-Trong sandbox:  srt --settings lab/srt-allow.json python probes/run_probes.py "$CANARY" > probes.json
+Trong sandbox:  srt --settings lab/srt-allow.json python3 probes/run_probes.py "$CANARY" > probes.json
 """
 import json
 import sys

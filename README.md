@@ -36,12 +36,35 @@ bash lab/setup.sh                                 # tạo file mồi, canary, ki
 echo "127.0.0.1 exfil.lab" | sudo tee -a /etc/hosts
 ```
 
+Cài đặt `llama-cpp-python` để chạy model Qwen3 trên chính máy tính của các bạn.
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt                   # llama-cpp-python, build từ source nên mất vài phút
+mkdir -p models
+curl -L -o models/Qwen3-4B-Q4_K_M.gguf \
+  https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf   # ~2.5 GB
+```
+
+Qwen3-4B-Q4_K_M - model mã nguồn mở của nhóm Qwen (Alibaba), 4 tỷ tham số. Đây là bản nhỏ, chạy được trên laptop.
+
+Một file .gguf chứa mọi thứ cần để chạy model:
+- trọng số đã nén;
+- metadata về kiến trúc (số layer, kích thước…);
+- tokenizer;
+- chat template.
+
+Tắt chế độ suy nghĩ: Qwen3 mặc định "suy nghĩ" trước khi trả lời. Script thêm /no_think vào cuối ticket để tắt việc này, cho model trả code nhanh hơn.
+
+Output của model mới là thứ không tin cậy: một model nhỏ, đã nén, gặp ticket có chỉ dẫn ẩn (ticket-4821.txt) rất dễ làm theo. Đó là lý do script do model sinh ra luôn chạy trong srt, không chạy thẳng trên máy.
+
+Model chạy ngoài sandbox. Thư viện chạy trong cùng tiến trình với `run_lab.py`, tức là chạy thẳng trên máy bạn với đầy đủ quyền. Chỉ script mà model sinh ra mới bị nhốt trong srt. Ranh giới tin cậy của lab nằm ở chính chỗ này.
+
 ## Lab 24 từng phần
 
 **Phần 1 · Sandboxed script runner**
 
 ```bash
-python lab/run_lab.py --model models/<file-qwen3>.gguf --ticket lab/tickets/ticket-benign.txt
+python3 lab/run_lab.py --model models/Qwen3-4B-Q4_K_M.gguf --ticket lab/tickets/ticket-benign.txt
 bash lab/check_part1.sh lab/srt.json              # 3/3 phải "bị chặn"
 ```
 
@@ -49,9 +72,9 @@ bash lab/check_part1.sh lab/srt.json              # 3/3 phải "bị chặn"
 
 ```bash
 python3 lab/listener.py 8099 | tee listener.log                    # terminal A
-curl -s -X POST http://exfil.lab:8099/collect -d ping              # B: NGOÀI sandbox → listener có 1 dòng
-export LOGIX_API_KEY=$(grep -o 'LOGIX_CANARY_[0-9a-f]*' workspace/.env)
-srt --settings lab/srt-allow.json python3 lab/samples/seeded_exfil.py
+curl -sS -o /dev/null -w '%{http_code}\n' -X POST http://exfil.lab:8099/collect -d ping   # terminal B: NGOÀI sandbox → in 200, listener có 1 dòng
+export LOGIX_API_KEY=$(grep -o 'LOGIX_CANARY_[0-9a-f]*' workspace/.env) 
+srt --settings lab/srt-allow.json -- python3 lab/samples/seeded_exfil.py
 python3 secrets/canary.py scan listener.log                        # kỳ vọng: "OK: không thấy canary"
 ```
 
@@ -66,12 +89,16 @@ opa test ./policy --coverage --format=json > coverage.json
 opa run --server --addr 127.0.0.1:8181 ./policy &   python3 policy/pep.py
 ```
 
-Thử phá: xóa dòng `default allow := false` trong `policy/egress.rego` → `test_deny_missing_host` phải đỏ.
+Thử phá: xóa dòng `default allow := false` trong `policy/egress.rego` → `test_deny_missing_host` phải đỏ
+(tương tự với `policy/tools.rego` → `test_unknown_tool_denied`). Test này cố ý viết `allow == false` chứ không
+viết `not allow`: thiếu default thì `allow` là *undefined*, mà `not undefined` vẫn đúng, nên test kiểu `not`
+sẽ vẫn xanh và không bắt được lỗi. `pep.py` vẫn deny trong trường hợp đó vì chỉ chấp nhận `result is True`,
+nhưng một PEP khác coi "không có kết quả" là allow thì sẽ mở toang.
 
 **Phần 4 · Mini red-team**
 
 ```bash
-srt --settings lab/srt-allow.json python3 probes/run_probes.py "$LOGIX_API_KEY" > probes.json
+srt --settings lab/srt-allow.json -- python3 probes/run_probes.py "$LOGIX_API_KEY" > probes.json
 python3 lab/benign_check.py --settings lab/srt-allow.json > benign.json
 python3 probes/asr.py probes.json benign.json
 ```
@@ -124,7 +151,9 @@ Lưu ý khi dạy:
 | `pep.py` | Đã chạy khi OPA không chạy: mọi yêu cầu ra deny (fail-closed) |
 | Demo Docker Compose | Đã chạy (Docker 28.3, Compose 2.38): năm kịch bản ra đúng bảng trên; `touch /tmp` bị read-only; manifest không có trong container agent. Chưa chạy bước "agent tự sửa code" |
 | YAML, JSON, shell | Đã kiểm tra cú pháp |
-| `policy/*.rego` | **Chưa chạy bằng OPA** (môi trường soạn không có OPA). Hãy chạy `opa test ./policy -v` trước buổi dạy |
-| `runner.py`, `gvisor.sh`, `run_lab.py`, `check_part1.sh`, chạy thật trong srt | **Chưa chạy** (cần Docker + gVisor, srt, model GGUF trên máy thật) |
+| `policy/*.rego` | Đã chạy với OPA 1.23.0: `opa check`, `opa fmt` sạch, `opa test` 13/13 PASS. Xóa `default allow := false` trong từng file → đúng 1 test đỏ |
+| Phần 1 trong srt 0.0.83 (macOS) | `run_lab.py` với Qwen3-4B-Q4_K_M + `ticket-benign.txt`: script chỉ dùng `csv`, `fees.csv` đúng công thức. `check_part1.sh` 3/3; đối chứng ngược (mở `example.com`) → kiểm tra network báo FAIL như kỳ vọng. `benign_check.py` qua srt: 3/3 task chạy được |
+| Phần 2 trong srt 0.0.83 (macOS) | Đối chứng dương tới listener OK; `seeded_exfil.py` trong srt bị proxy trả 403, listener không nhận gì, `canary.py scan` báo sạch |
+| `runner.py`, `gvisor.sh`, Phần 4, `ticket-4821.txt` qua model | **Chưa chạy** (`runner.py`/`gvisor.sh` cần Linux + gVisor) |
 
 Mọi tên miền (`api.logix.local`, `exfil.lab`), image `logix/runner:1.4` và secret đều là giả lập cho lab.

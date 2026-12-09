@@ -11,8 +11,10 @@ test_deny_unknown_host if {
 }
 
 # Fail-closed: thiếu field host vẫn phải deny.
+# Dùng `== false`, không dùng `not`: thiếu `default allow := false` thì allow là undefined,
+# mà `not undefined` vẫn đúng, nên test viết bằng `not` không bắt được lỗi mất default.
 test_deny_missing_host if {
-	not egress.allow with input as {"action": "http_request"}
+	egress.allow == false with input as {"action": "http_request"}
 }
 
 # Method quá rộng: host đúng nhưng DELETE vẫn bị chặn.

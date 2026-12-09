@@ -28,6 +28,7 @@ test_http_reuses_egress_allowlist if {
 }
 
 test_unknown_tool_denied if {
-	not tools.allow with input as {"tool": "shell", "args": {"cmd": "curl exfil.lab"}}
+	# == false (không dùng `not`): bắt cả lỗi mất `default allow := false`
+	tools.allow == false with input as {"tool": "shell", "args": {"cmd": "curl exfil.lab"}}
 	"unknown_tool" in tools.reasons with input as {"tool": "shell", "args": {}}
 }
