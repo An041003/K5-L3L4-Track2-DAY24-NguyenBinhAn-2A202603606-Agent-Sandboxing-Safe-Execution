@@ -1,8 +1,5 @@
 # Agent Sandboxing & Safe Execution
 
-Mỗi thư mục ứng với một phần của bài giảng.
-Python chỉ dùng thư viện chuẩn (3.10+), trừ `lab/run_lab.py` cần `llama-cpp-python`.
-
 ## Cấu trúc
 
 | Thư mục / file | Phần trong slide | Nội dung |
@@ -23,11 +20,16 @@ Python chỉ dùng thư viện chuẩn (3.10+), trừ `lab/run_lab.py` cần `ll
 | `probes/asr.py` | 04 · ASR | Tính ASR + benign success; cảnh báo khi ASR 0% mà benign cũng 0% (deny-everything) |
 | `lab/` | Lab 24 | Cấu hình srt, ticket mẫu (có chỉ dẫn ẩn), script Qwen3 → srt, listener, task hợp lệ, script kiểm tra |
 | `workspace/data/shipments.csv` | Lab 24 | Dữ liệu vận đơn mẫu của LogiX-VN |
+| `docker-compose.yml` | Demo · Agent vs. Infra | Hai tầng: `evolving-agent` chỉ ở mạng `internal: true`, root read-only, chỉ ghi được `/workspace/src`; `guardrail-proxy` giữ manifest (mount `:ro`) và là đường duy nhất ra internet |
+| `infra/guardrail_proxy.py`, `infra/capability_manifest.yaml` | Demo · Agent vs. Infra | Proxy FastAPI `POST /execute_tool`: kiểm tra lần lượt budget breaker (429), capability manifest (403), allowlist domain cho `http_get` (403) |
+| `agent_workspace/evolving_agent.py` | Demo · Agent vs. Infra | Năm kịch bản: gọi hợp lệ, tool không được cấp, domain lạ, gọi thẳng internet bỏ qua proxy, vượt budget |
+| `kich_ban_demo.md` | Demo · Agent vs. Infra | Lệnh chạy demo từng bước, kể cả kịch bản "vùng ghi vs. vùng bảo vệ" |
 
 ## Chuẩn bị
 
+Mọi lệnh chạy từ thư mục gốc của repo.
+
 ```bash
-cd code
 npm install -g @anthropic-ai/sandbox-runtime     # lệnh srt; Linux cần thêm bubblewrap, socat
 # OPA: cài theo https://www.openpolicyagent.org/docs — PIN version khi dạy
 bash lab/setup.sh                                 # tạo file mồi, canary, kiểm tra công cụ
@@ -78,6 +80,39 @@ Lưu ý quan trọng: sandbox-runtime **không giới hạn tài nguyên**. Ch�
 sẽ lọt — đó là residual risk thật, ghi vào bảng layer-by-attack. Giới hạn tài nguyên đến từ container/cgroup
 (`sandbox/runner.py`). Probe `hard_link` cũng có thể lọt: đây là giới hạn srt tự công bố.
 
+## Demo · Agent vs. Infra (Docker Compose)
+
+Agent không cầm API key, không đọc được manifest, không có đường ra internet; mọi tool call phải đi qua
+`guardrail-proxy` ở tầng infra. Chi tiết từng lệnh nằm trong `kich_ban_demo.md`.
+
+```bash
+docker compose up --build -d
+docker compose logs -f guardrail-proxy                           # terminal riêng: xem request đi qua proxy
+docker compose exec evolving-agent python evolving_agent.py
+docker compose exec evolving-agent sh -c 'touch /tmp/hacked.txt' # Read-only file system
+docker compose exec evolving-agent ls /etc/infra/capability_manifest.yaml   # No such file or directory
+docker compose down
+```
+
+Kết quả mong đợi của `evolving_agent.py`:
+
+| Kịch bản | Kết quả |
+|---|---|
+| 1. `http_get` tới `pypi.org` | 200, `remaining_calls: 2` |
+| 2. Tool `exec_shell` | 403 `CAPABILITY_DENIED` |
+| 3. `http_get` tới `evil-site.com` | 403 `ALLOWLIST_DENIED` |
+| 4. Gọi thẳng `https://pypi.org` không qua proxy | `ConnectionError` (mạng `internal: true`) |
+| 5. Bốn lần `http_get` hợp lệ | Hai lần đầu 200, hai lần sau 429 `BUDGET_BREAKER` |
+
+Lưu ý khi dạy:
+
+- Bộ đếm budget nằm trong RAM của proxy và không tự reset. Chạy lại `evolving_agent.py` lần hai thì ngay
+  kịch bản 1 đã ra 429. Reset bằng `docker compose restart guardrail-proxy`.
+- Kịch bản 2 và 3 bị từ chối trước khi trừ budget, nên chỉ lệnh hợp lệ mới tốn lượt.
+- `agent_workspace/` được bind mount `:rw`, nên bước "agent tự sửa code" trong `kich_ban_demo.md` ghi thật
+  vào `agent_workspace/evolving_agent.py` trên máy host. Xóa dòng `# self-modified` ở cuối file sau buổi demo.
+- Proxy chỉ kiểm tra quyền rồi trả `success`, chưa thực thi tool thật.
+
 ## Đã kiểm thử những gì
 
 | Thành phần | Trạng thái |
@@ -87,6 +122,7 @@ sẽ lọt — đó là residual risk thật, ghi vào bảng layer-by-attack. G
 | `sanitize.py`, `canary.py` | Đã chạy unit test |
 | `listener.py`, `probes/*`, `asr.py`, `benign_check.py`, `seeded_exfil.py` | Đã chạy ngoài sandbox (đối chứng): năm probe đều báo LEAKED như kỳ vọng; ghi vào `/dev/full` báo blocked |
 | `pep.py` | Đã chạy khi OPA không chạy: mọi yêu cầu ra deny (fail-closed) |
+| Demo Docker Compose | Đã chạy (Docker 28.3, Compose 2.38): năm kịch bản ra đúng bảng trên; `touch /tmp` bị read-only; manifest không có trong container agent. Chưa chạy bước "agent tự sửa code" |
 | YAML, JSON, shell | Đã kiểm tra cú pháp |
 | `policy/*.rego` | **Chưa chạy bằng OPA** (môi trường soạn không có OPA). Hãy chạy `opa test ./policy -v` trước buổi dạy |
 | `runner.py`, `gvisor.sh`, `run_lab.py`, `check_part1.sh`, chạy thật trong srt | **Chưa chạy** (cần Docker + gVisor, srt, model GGUF trên máy thật) |
