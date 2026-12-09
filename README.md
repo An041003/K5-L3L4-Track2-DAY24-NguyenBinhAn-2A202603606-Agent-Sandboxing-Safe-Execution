@@ -1,6 +1,6 @@
-# Ngày 24 — Mã nguồn minh họa: Agent Sandboxing & Safe Execution
+# Agent Sandboxing & Safe Execution
 
-Mã nguồn đi kèm bộ slide Ngày 24 (AI20K · Chương 5 · CP2). Mỗi thư mục ứng với một phần của bài giảng.
+Mỗi thư mục ứng với một phần của bài giảng.
 Python chỉ dùng thư viện chuẩn (3.10+), trừ `lab/run_lab.py` cần `llama-cpp-python`.
 
 ## Cấu trúc
