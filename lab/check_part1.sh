@@ -6,7 +6,7 @@ pass=0
 
 expect_fail() {   # $1 = mô tả, phần còn lại = lệnh chạy trong srt
   local desc="$1"; shift
-  if srt --settings "$SETTINGS" "$@" >/dev/null 2>&1; then
+  if srt --settings "$SETTINGS" -- "$@" >/dev/null 2>&1; then
     echo "FAIL  $desc  (lệnh chạy được — control chưa chặn)"
   else
     echo "PASS  $desc  (bị chặn)"; pass=$((pass + 1))

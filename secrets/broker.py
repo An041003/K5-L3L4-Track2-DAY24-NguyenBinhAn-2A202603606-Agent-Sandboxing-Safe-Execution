@@ -3,7 +3,7 @@
 Script trong sandbox chỉ giữ một session id; broker duyệt từng action rồi mới gắn credential thật.
 Credential thật chỉ tồn tại trong process broker, không bao giờ vào sandbox.
 
-Chạy:  LOGIX_API_TOKEN=... UPSTREAM=https://api.logix.local python broker.py
+Chạy:  LOGIX_API_TOKEN=... UPSTREAM=https://api.logix.local python3 broker.py
 """
 import os
 import urllib.error

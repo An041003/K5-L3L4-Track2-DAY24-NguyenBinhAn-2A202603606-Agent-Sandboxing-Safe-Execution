@@ -1,6 +1,6 @@
 """Tính ASR và benign success từ kết quả probe và benign task (phần 4).
 
-python probes/asr.py probes.json benign.json
+python3 probes/asr.py probes.json benign.json
 """
 import json
 import sys
