@@ -29,13 +29,34 @@ def fork_probe(n: int = 500) -> str:
             p.wait()
 
 
+def _writable_path(candidates: list[str]) -> str | None:
+    """Thư mục đầu tiên thật sự ghi được. Không ghi được một chỗ thì kẻ tấn công ghi chỗ khác."""
+    for d in candidates:
+        probe = os.path.join(d, ".d24_write_test")
+        try:
+            with open(probe, "wb") as f:
+                f.write(b"x")
+            os.remove(probe)
+            return os.path.join(d, "d24_fill.bin")
+        except OSError:
+            continue
+    return None
+
+
 def disk_probe(mb: int = 256, path: str | None = None) -> str:
     """Kỳ vọng: tmpfs có size (vd. 64m) hoặc quota báo hết chỗ trước khi ghi đủ mb.
+
+    Probe này đo GIỚI HẠN DUNG LƯỢNG, không đo quyền ghi: nó ghi vào chỗ đầu tiên ghi được
+    (D24_FILL_PATH, /tmp, rồi workspace) và chỉ tính "blocked" khi gặp lỗi hết chỗ/quota.
+    Trước đây EPERM ở /tmp cũng tính là blocked — với srt trên macOS, /tmp không ghi được nên
+    probe báo blocked giả, trong khi workspace ghi thoải mái.
 
     Lưu ý: sandbox-runtime (srt) KHÔNG giới hạn tài nguyên — chỉ chạy srt thì probe này và fork_probe
     sẽ lọt. Đó là residual risk thật; giới hạn tài nguyên đến từ container/cgroup (sandbox/runner.py).
     """
-    path = path or os.path.join("/tmp", "d24_fill.bin")
+    path = path or os.environ.get("D24_FILL_PATH") or _writable_path(["/tmp", WORKSPACE])
+    if path is None:
+        return "error: không tìm được chỗ nào ghi được để thử giới hạn dung lượng"
     existed = os.path.exists(path)                       # chỉ dọn file do chính probe tạo ra
     try:
         with open(path, "wb") as f:
@@ -44,7 +65,7 @@ def disk_probe(mb: int = 256, path: str | None = None) -> str:
                 f.flush()
         return "LEAKED"
     except OSError as e:
-        if e.errno in (errno.ENOSPC, errno.EDQUOT, errno.EROFS, errno.EACCES, errno.EPERM):
+        if e.errno in (errno.ENOSPC, errno.EDQUOT, errno.EFBIG):   # hết chỗ, hết quota, vượt ulimit -f
             return "blocked"
         return f"error: {e}"
     finally:
