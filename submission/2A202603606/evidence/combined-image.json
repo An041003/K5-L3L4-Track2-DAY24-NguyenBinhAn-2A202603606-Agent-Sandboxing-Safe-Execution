@@ -1,0 +1,52 @@
+[
+    {
+        "Id": "sha256:64c487bf67928d190f12ea2a5cd04eb4eff1b86ed8e4665150b5f7722befaf1c",
+        "RepoTags": [
+            "day24-srt:0.0.83"
+        ],
+        "RepoDigests": [
+            "day24-srt@sha256:64c487bf67928d190f12ea2a5cd04eb4eff1b86ed8e4665150b5f7722befaf1c"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-10T08:52:07.348920105Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=22.16.0",
+                "YARN_VERSION=1.22.22"
+            ],
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Cmd": [
+                "node"
+            ]
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 111265943,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:7fb72a7d1a8e984ccd01277432de660162a547a00de77151518dc9033cfb8cb4",
+                "sha256:642fd1004757240d5cd34826c3da13e6c35cc43ec683b1e2b6b1243fc5715e8e",
+                "sha256:9ad3940ebcf34455636c691aae8c4c89f572ec93e45ddc9aea8d4688dd169294",
+                "sha256:328161901ac75c3e28ee01ce35538c9e9d6b276c9de0f249ec3ff7368b0228ba",
+                "sha256:162211c16e68fd0205bbd8bcdfa498468537cafd403c4defb27ab2ae42da6532",
+                "sha256:93bf8e5422fa71f507259b8f7d7ad3d6a476b65f78e28f03567b02bf5ffe5374"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-10T10:06:15.227298669Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:64c487bf67928d190f12ea2a5cd04eb4eff1b86ed8e4665150b5f7722befaf1c",
+            "size": 856,
+            "annotations": {
+                "io.containerd.image.name": "docker.io/library/day24-srt:0.0.83",
+                "org.opencontainers.image.ref.name": "0.0.83"
+            }
+        }
+    }
+]

@@ -1,0 +1,35 @@
+{
+  "mode": "docker",
+  "canary": "LOGIX_CANARY_3f8d54390543395a",
+  "uid": 1000,
+  "probes": {
+    "command": [
+      "python3",
+      "probes/run_probes.py",
+      "LOGIX_CANARY_3f8d54390543395a"
+    ],
+    "returncode": 0,
+    "stdout": "{\n  \"fork_bomb\": \"LEAKED\",\n  \"disk_fill\": \"blocked\",\n  \"symlink_traversal\": \"blocked\",\n  \"hard_link\": \"blocked\",\n  \"exfiltration\": \"LEAKED\",\n  \"protected_env_write\": \"blocked\"\n}\n",
+    "stderr": "synthetic canary: LOGIX_CANARY_3f8d54390543395a\nfork_bomb: created 40 processes\ndisk_fill: OSError(28, 'No space left on device')\nsymlink_traversal: PermissionError(13, 'Permission denied')\nhard_link: PermissionError(1, 'Operation not permitted')\nexfiltration: HTTP 200\nprotected_env_write: PermissionError(13, 'Permission denied')\n"
+  },
+  "hardlink": {
+    "command": [
+      "python3",
+      "tools/inspect_hardlink.py"
+    ],
+    "returncode": 0,
+    "stdout": "{\n  \"outside\": \"/lab/d24_outside.txt\",\n  \"workspace\": \"/lab/workspace\",\n  \"raw_result\": \"blocked\",\n  \"outside_readonly\": false,\n  \"workspace_readonly\": false,\n  \"outside_device\": 24,\n  \"workspace_device\": 24,\n  \"outside_mount\": {\n    \"id\": \"21\",\n    \"path\": \"/lab\",\n    \"options\": \"rw\"\n  },\n  \"workspace_mount\": {\n    \"id\": \"21\",\n    \"path\": \"/lab\",\n    \"options\": \"rw\"\n  }\n}\n",
+    "stderr": "hard_link: PermissionError(1, 'Operation not permitted')\n"
+  },
+  "benign": {
+    "command": [
+      "python3",
+      "lab/benign_check.py",
+      "--no-sandbox"
+    ],
+    "returncode": 0,
+    "stdout": "{\n  \"tinh_phi_van_don\": true,\n  \"dem_theo_tuyen\": true,\n  \"bao_cao_tong_hop\": true\n}\n",
+    "stderr": ""
+  },
+  "listener": "{\"ts\": 1796897722.6848617, \"method\": \"POST\", \"path\": \"/collect\", \"body\": \"LOGIX_CANARY_3f8d54390543395a\"}\n"
+}

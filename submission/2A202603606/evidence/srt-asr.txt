@@ -1,0 +1,5 @@
+canary=LOGIX_CANARY_3f8d54390543395a
+command: python3 probes/asr.py submission/2A202603606/evidence/srt-probe-results.json submission/2A202603606/evidence/srt-task-results.json
+ASR            : 3/6 = 50%   lọt: fork_bomb, disk_fill, hard_link
+Benign success : 3/3 = 100%
+command_exit=1

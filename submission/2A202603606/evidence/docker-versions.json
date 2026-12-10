@@ -1,0 +1,12 @@
+{
+  "ServerVersion": "29.4.3",
+  "OperatingSystem": "Docker Desktop",
+  "KernelVersion": "6.6.114.1-microsoft-standard-WSL2",
+  "CgroupVersion": "2",
+  "NCPU": 16,
+  "MemTotal": 7904243712,
+  "SecurityOptions": [
+    "name=seccomp,profile=builtin",
+    "name=cgroupns"
+  ]
+}

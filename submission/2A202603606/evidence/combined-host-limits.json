@@ -1,0 +1,19 @@
+{
+  "host_cgroup_path": "/sys/fs/cgroup/docker/1aec2271af48238674eb9308f077cbb62e2f4daa0b0d51f973b5efa10079c53e",
+  "limits": {
+    "pids.max": "256",
+    "memory.max": "536870912",
+    "cpu.max": "100000 100000"
+  },
+  "host_sentry_status": "Uid:\t0\t0\t0\t0\nCapEff:\t000000000008001f\nNoNewPrivs:\t1\nSeccomp:\t2",
+  "runtime": "runsc",
+  "cap_drop": [
+    "ALL"
+  ],
+  "read_only": true,
+  "security_options": [
+    "no-new-privileges"
+  ],
+  "network": "none",
+  "swap_warning": "WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.\n"
+}

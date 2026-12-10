@@ -1,0 +1,48 @@
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:16:
+data.logix.egress_test.test_deny_missing_host: FAIL (11.478932ms)
+
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:21:
+data.logix.tools_test.test_allow_write_report: PASS (3.158434ms)
+
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:21:
+data.logix.egress_test.test_deny_delete_method: PASS (19.231177ms)
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:5:
+data.logix.egress_test.test_allow_internal_post: PASS (18.580393ms)
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:9:
+data.logix.egress_test.test_deny_unknown_host: PASS (18.312236ms)
+
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:13:
+data.logix.tools_test.test_deny_path_traversal: PASS (21.411718ms)
+
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:26:
+data.logix.egress_test.test_deny_prefix_trick: PASS (19.126779ms)
+
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:17:
+data.logix.tools_test.test_deny_write_outside_out: PASS (21.112166ms)
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:9:
+data.logix.tools_test.test_deny_read_env: PASS (20.470625ms)
+
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:30:
+data.logix.egress_test.test_reason_for_unknown_host: PASS (19.14061ms)
+
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:5:
+data.logix.tools_test.test_read_inside_workspace: PASS (20.05447ms)
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:30:
+data.logix.tools_test.test_unknown_tool_denied: PASS (16.197929ms)
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:25:
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (18.747362ms)
+--------------------------------------------------------------------------------
+FAILURES
+--------------------------------------------------------------------------------
+data.logix.egress_test.test_deny_missing_host: FAIL (11.478932ms)
+
+  query:1                                       Enter data.logix.egress_test.test_deny_missing_host = _  
+  /tmp/tmp.PdvJjY4MU8/egress_test.rego:16       | Enter data.logix.egress_test.test_deny_missing_host  
+  /tmp/tmp.PdvJjY4MU8/egress_test.rego:17       | | Fail data.logix.egress.allow = false with input as {"action": "http_request"}  
+  query:1                                       | Fail data.logix.egress_test.test_deny_missing_host = _  
+
+--------------------------------------------------------------------------------
+PASS: 12/13
+FAIL: 1/13
+
+command_exit=2

@@ -1,0 +1,4 @@
+canary=LOGIX_CANARY_3f8d54390543395a
+disk_fill: wrote 80 MiB to /lab/workspace
+
+container_exit=0

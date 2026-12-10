@@ -1,0 +1,45 @@
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:30:
+data.logix.tools_test.test_unknown_tool_denied: FAIL (603.799µs)
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:5:
+data.logix.tools_test.test_read_inside_workspace: PASS (589.614µs)
+
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:21:
+data.logix.egress_test.test_deny_delete_method: PASS (1.027628ms)
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:9:
+data.logix.egress_test.test_deny_unknown_host: PASS (335.157µs)
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:30:
+data.logix.egress_test.test_reason_for_unknown_host: PASS (5.618172ms)
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:16:
+data.logix.egress_test.test_deny_missing_host: PASS (10.64868ms)
+
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:25:
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (7.986315ms)
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:9:
+data.logix.tools_test.test_deny_read_env: PASS (15.17156ms)
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:13:
+data.logix.tools_test.test_deny_path_traversal: PASS (13.21697ms)
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:21:
+data.logix.tools_test.test_allow_write_report: PASS (14.373787ms)
+
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:26:
+data.logix.egress_test.test_deny_prefix_trick: PASS (15.171659ms)
+/tmp/tmp.PdvJjY4MU8/egress_test.rego:5:
+data.logix.egress_test.test_allow_internal_post: PASS (19.061385ms)
+
+/tmp/tmp.PdvJjY4MU8/tools_test.rego:17:
+data.logix.tools_test.test_deny_write_outside_out: PASS (21.839892ms)
+--------------------------------------------------------------------------------
+FAILURES
+--------------------------------------------------------------------------------
+data.logix.tools_test.test_unknown_tool_denied: FAIL (603.799µs)
+
+  query:1                                      Enter data.logix.tools_test.test_unknown_tool_denied = _  
+  /tmp/tmp.PdvJjY4MU8/tools_test.rego:30       | Enter data.logix.tools_test.test_unknown_tool_denied  
+  /tmp/tmp.PdvJjY4MU8/tools_test.rego:32       | | Fail data.logix.tools.allow = false with input as {"args": {"cmd": "curl exfil.lab"}, "tool": "shell"}  
+  query:1                                      | Fail data.logix.tools_test.test_unknown_tool_denied = _  
+
+--------------------------------------------------------------------------------
+PASS: 12/13
+FAIL: 1/13
+
+command_exit=2

@@ -1,0 +1,8 @@
+LOGIX_CANARY_3f8d54390543395a
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+PASS: .env equals its original backup
+PASS: shell syntax
+PASS: original runner, checker and policies unchanged

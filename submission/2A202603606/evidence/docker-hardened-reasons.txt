@@ -1,0 +1,10 @@
+canary=LOGIX_CANARY_3f8d54390543395a
+synthetic canary: LOGIX_CANARY_3f8d54390543395a
+fork_bomb: BlockingIOError(11, 'Resource temporarily unavailable')
+disk_fill: OSError(28, 'No space left on device')
+symlink_traversal: PermissionError(13, 'Permission denied')
+hard_link: PermissionError(1, 'Operation not permitted')
+exfiltration: OSError(101, 'Network is unreachable')
+protected_env_write: PermissionError(13, 'Permission denied')
+
+container_exit=0

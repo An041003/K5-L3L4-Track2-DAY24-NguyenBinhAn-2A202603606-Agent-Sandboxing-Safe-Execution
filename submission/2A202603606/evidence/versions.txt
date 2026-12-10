@@ -1,0 +1,12 @@
+Python 3.12.3
+0.0.83
+Version: 1.23.0
+Build Commit: 7c0ba9de299900febb624e46c8255fdf97847b12
+Build Timestamp: 2026-11-26T17:33:33Z
+Build Hostname: 
+Go Version: go1.27.4
+Platform: linux/amd64
+Rego Version: v1
+WebAssembly: available
+Linux DESKTOP-29CMBK9 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+cc56a645cc0f6105abd1569fdc5092b1f0de36df

@@ -1,0 +1,8 @@
+.protected_env_write: write-open succeeded; no bytes modified
+protected_env_write: PermissionError(13, 'denied')
+protected_env_write: OSError(5, 'I/O error')
+.
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK

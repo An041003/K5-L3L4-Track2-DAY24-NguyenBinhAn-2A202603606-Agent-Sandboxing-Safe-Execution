@@ -1,0 +1,8 @@
+canary=LOGIX_CANARY_3f8d54390543395a
+command: bash lab/check_part1.sh submission/2A202603606/srt-open-write.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+
+command_exit=0

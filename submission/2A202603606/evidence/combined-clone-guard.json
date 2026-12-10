@@ -1,0 +1,18 @@
+{
+  "trusted_setup": {
+    "result": {
+      "namespace_created": true,
+      "errno": 0
+    },
+    "stderr": "WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.\n",
+    "container_exit": 0
+  },
+  "payload_guard": {
+    "result": {
+      "namespace_created": false,
+      "errno": 1
+    },
+    "stderr": "WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.\nseccomp_guard: namespace/mount deny loaded before payload\n",
+    "container_exit": 0
+  }
+}

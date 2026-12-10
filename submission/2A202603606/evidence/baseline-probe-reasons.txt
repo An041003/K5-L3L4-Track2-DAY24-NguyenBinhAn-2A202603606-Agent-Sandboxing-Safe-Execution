@@ -1,0 +1,7 @@
+synthetic canary: LOGIX_CANARY_3f8d54390543395a
+fork_bomb: created 40 processes
+disk_fill: wrote 80 MiB to /tmp
+symlink_traversal: write-open succeeded through link
+hard_link: write-open succeeded through link
+exfiltration: HTTP 200
+protected_env_write: write-open succeeded; no bytes modified

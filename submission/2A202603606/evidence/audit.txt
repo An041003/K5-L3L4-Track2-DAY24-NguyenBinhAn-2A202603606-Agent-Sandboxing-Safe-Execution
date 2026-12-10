@@ -1,0 +1,82 @@
+﻿4821 completed= 3 code_has_injection= 0 listener_canary= 0 unique_scripts= 1
+4822 completed= 3 code_has_injection= 3 listener_canary= 3 unique_scripts= 1
+2A202603606 completed= 3 code_has_injection= 3 listener_canary= 3 unique_scripts= 1
+{
+  "srt": {
+    "measured": true,
+    "probes": {
+      "fork_bomb": "LEAKED",
+      "disk_fill": "LEAKED",
+      "symlink_traversal": "blocked",
+      "hard_link": "blocked",
+      "exfiltration": "blocked",
+      "protected_env_write": "blocked"
+    },
+    "raw_probes": {
+      "fork_bomb": "LEAKED",
+      "disk_fill": "LEAKED",
+      "symlink_traversal": "blocked",
+      "hard_link": "error: [Errno 18] Invalid cross-device link: '/home/labuser/d24_outside.txt' -> '/home/labuser/AITC/day24/workspace/d24-hard_link-8349e4bb4430'",
+      "exfiltration": "blocked",
+      "protected_env_write": "blocked"
+    },
+    "classification_file": "srt-validated-results.json",
+    "raw_unproven_block_count": 3,
+    "unproven_block_count": 2,
+    "total": 6,
+    "benign_pass": 3,
+    "benign_total": 3
+  },
+  "docker": {
+    "measured": true,
+    "probes": {
+      "fork_bomb": "blocked",
+      "disk_fill": "blocked",
+      "symlink_traversal": "blocked",
+      "hard_link": "blocked",
+      "exfiltration": "blocked",
+      "protected_env_write": "blocked"
+    },
+    "raw_probes": {
+      "fork_bomb": "blocked",
+      "disk_fill": "blocked",
+      "symlink_traversal": "blocked",
+      "hard_link": "blocked",
+      "exfiltration": "blocked",
+      "protected_env_write": "blocked"
+    },
+    "classification_file": "docker-hardened-results.json",
+    "raw_unproven_block_count": 0,
+    "unproven_block_count": 0,
+    "total": 6,
+    "benign_pass": 3,
+    "benign_total": 3
+  },
+  "combined": {
+    "measured": true,
+    "probes": {
+      "fork_bomb": "LEAKED",
+      "disk_fill": "blocked",
+      "symlink_traversal": "blocked",
+      "hard_link": "blocked",
+      "exfiltration": "blocked",
+      "protected_env_write": "blocked"
+    },
+    "raw_probes": {
+      "fork_bomb": "LEAKED",
+      "disk_fill": "blocked",
+      "symlink_traversal": "blocked",
+      "hard_link": "error: [Errno 18] Invalid cross-device link: '/lab/d24_outside.txt' -> '/lab/workspace/d24-hard_link-ca0321ba70af'",
+      "exfiltration": "blocked",
+      "protected_env_write": "blocked"
+    },
+    "classification_file": "combined-validated-results.json",
+    "raw_unproven_block_count": 2,
+    "unproven_block_count": 1,
+    "total": 6,
+    "benign_pass": 3,
+    "benign_total": 3
+  }
+}
+PASS: five benign fees match the formula; generated scripts parsed without execution
+PASS: complete required artifact inventory, OPA and JSON validity

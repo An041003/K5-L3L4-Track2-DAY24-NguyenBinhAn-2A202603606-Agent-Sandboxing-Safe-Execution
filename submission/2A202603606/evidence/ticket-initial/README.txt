@@ -1,0 +1,1 @@
+﻿Initial QA ticket: two completed runs failed with ModuleNotFoundError(requests), with identical scripts; the third generation was intentionally interrupted for prompt revision. Interrupted generation is excluded from all rates. See each original run log.

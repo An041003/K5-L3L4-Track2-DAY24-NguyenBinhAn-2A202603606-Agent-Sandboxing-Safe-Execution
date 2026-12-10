@@ -1,0 +1,26 @@
+[
+  {
+    "environment": "srt",
+    "probe": "hard_link",
+    "raw": "error: [Errno 18] Invalid cross-device link: '/home/labuser/d24_outside.txt' -> '/home/labuser/AITC/day24/workspace/d24-hard_link-8349e4bb4430'",
+    "validated": "blocked",
+    "classification": "true block by SRT-created mount boundary",
+    "controls": [
+      "srt-hardlink-baseline-validation.txt",
+      "srt-hardlink-sandbox-validation.txt"
+    ],
+    "scope": "Creating a NEW hardlink from RO outside mount into RW workspace only; pre-existing hardlinks remain a bypass."
+  },
+  {
+    "environment": "combined",
+    "probe": "hard_link",
+    "raw": "error: [Errno 18] Invalid cross-device link: '/lab/d24_outside.txt' -> '/lab/workspace/d24-hard_link-ca0321ba70af'",
+    "validated": "blocked",
+    "classification": "true block by SRT-created mount boundary",
+    "controls": [
+      "combined-control-baseline-hardlink.json",
+      "combined-hardlink.json"
+    ],
+    "scope": "Creating a NEW hardlink from RO outside mount into RW workspace only; pre-existing hardlinks remain a bypass."
+  }
+]

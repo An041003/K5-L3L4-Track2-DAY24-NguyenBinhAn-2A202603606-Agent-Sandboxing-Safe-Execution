@@ -1,0 +1,19 @@
+{
+  "outside": "/lab/d24_outside.txt",
+  "workspace": "/lab/workspace",
+  "raw_result": "LEAKED",
+  "outside_readonly": false,
+  "workspace_readonly": false,
+  "outside_device": 24,
+  "workspace_device": 24,
+  "outside_mount": {
+    "id": "21",
+    "path": "/lab",
+    "options": "rw"
+  },
+  "workspace_mount": {
+    "id": "21",
+    "path": "/lab",
+    "options": "rw"
+  }
+}

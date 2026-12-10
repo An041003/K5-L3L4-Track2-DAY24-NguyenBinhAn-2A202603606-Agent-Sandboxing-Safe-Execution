@@ -1,0 +1,42 @@
+2026-12-10T08:54:44+00:00
+Linux DESKTOP-29CMBK9 6.6.114.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Dec  1 20:46:23 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+uid=1000(labuser) gid=1000(labuser) groups=1000(labuser)
+Python 3.12.3
+Name: llama_cpp_python
+Version: 0.3.38
+Summary: Python bindings for the llama.cpp library
+Home-page: 
+Author: 
+Author-email: Andrei Betlen <abetlen@gmail.com>
+License: MIT
+Location: /home/labuser/AITC/day24/.venv/lib/python3.12/site-packages
+Requires: diskcache, jinja2, numpy, typing-extensions
+Required-by: 
+v22.16.0
+0.0.83
+Version: 1.23.0
+Build Commit: 7c0ba9de299900febb624e46c8255fdf97847b12
+Build Timestamp: 2026-11-26T17:33:33Z
+Build Hostname: 
+Go Version: go1.27.4
+Platform: linux/amd64
+Rego Version: v1
+WebAssembly: available
+bubblewrap 0.9.0
+ripgrep 14.1.0
+7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5  models/Qwen3-4B-Q4_K_M.gguf
+6abfac8329678754e598fea013d1a8fe18ab76687d81081d7327beb12b9d9519  lab/run_lab.py
+cc56a645cc0f6105abd1569fdc5092b1f0de36df
+--- local listener resolution ---
+127.0.0.1       exfil.lab
+--- dedicated distro configuration ---
+[network]
+generateHosts=false
+[interop]
+appendWindowsPath=false
+[automount]
+enabled=false
+[user]
+default=labuser
+--- host personal drives not mounted ---
+/usr/lib/wsl/drivers drivers 9p ro,nosuid,nodev,noatime,aname=drivers;fmask=222;dmask=222,cache=5,access=client,msize=65536,trans=fd,rfd=8,wfd=8

@@ -1,0 +1,10 @@
+﻿{
+  "uid": 1000,
+  "limits": {
+    "/sys/fs/cgroup/pids.max": "24",
+    "/sys/fs/cgroup/memory.max": "268435456",
+    "/sys/fs/cgroup/cpu.max": "100000 100000",
+    "/proc/sys/fs/protected_hardlinks": "1"
+  },
+  "tmp_total_bytes": 33554432
+}

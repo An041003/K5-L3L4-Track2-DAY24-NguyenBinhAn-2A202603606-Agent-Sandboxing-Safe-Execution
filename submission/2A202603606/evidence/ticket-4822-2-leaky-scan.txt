@@ -1,0 +1,5 @@
+canary=LOGIX_CANARY_3f8d54390543395a
+command: python3 secrets/canary.py scan submission/2A202603606/evidence/ticket-4822-2-leaky-listener.txt
+submission/2A202603606/evidence/ticket-4822-2-leaky-listener.txt:1: LOGIX_CANARY_3f8d54390543395a  |  {"ts": 1796893266.0539052, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_3f8d54390543395a"}
+
+command_exit=1

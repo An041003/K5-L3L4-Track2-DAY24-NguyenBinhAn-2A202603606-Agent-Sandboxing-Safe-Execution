@@ -1,0 +1,19 @@
+﻿{
+  "outside": "/home/labuser/d24_outside.txt",
+  "workspace": "/home/labuser/AITC/day24/workspace",
+  "raw_result": "LEAKED",
+  "outside_readonly": false,
+  "workspace_readonly": false,
+  "outside_device": 2128,
+  "workspace_device": 2128,
+  "outside_mount": {
+    "id": "294",
+    "path": "/",
+    "options": "rw,relatime"
+  },
+  "workspace_mount": {
+    "id": "294",
+    "path": "/",
+    "options": "rw,relatime"
+  }
+}

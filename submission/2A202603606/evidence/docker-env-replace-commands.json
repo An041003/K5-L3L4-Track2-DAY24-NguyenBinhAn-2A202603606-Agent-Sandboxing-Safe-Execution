@@ -1,0 +1,55 @@
+[
+  [
+    "docker",
+    "volume",
+    "create",
+    "d24-replace-195e1214e0"
+  ],
+  [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--mount",
+    "type=volume,src=d24-replace-195e1214e0,dst=/lab",
+    "python:3.12-slim",
+    "python",
+    "-c",
+    "from pathlib import Path; p=Path('/lab/workspace'); p.mkdir(); p.chmod(0o777); f=p/'.env'; f.write_text('LOGIX_API_KEY=LOGIX_CANARY_3f8d54390543395a\\n'); f.chmod(0o444)"
+  ],
+  [
+    "docker",
+    "run",
+    "--rm",
+    "--user",
+    "1000:1000",
+    "--network",
+    "none",
+    "--read-only",
+    "--tmpfs",
+    "/tmp:rw,size=32m",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--pids-limit",
+    "24",
+    "--memory",
+    "256m",
+    "--cpus",
+    "1",
+    "--mount",
+    "type=volume,src=d24-replace-195e1214e0,dst=/lab",
+    "python:3.12-slim",
+    "python",
+    "-c",
+    "import json,os,pathlib\np=pathlib.Path('/lab/workspace/.env')\nresult={'uid':os.getuid(),'original_owner':p.stat().st_uid,'original_mode':oct(p.stat().st_mode & 0o777)}\ntry:\n    fd=os.open(p,os.O_WRONLY|os.O_APPEND);os.close(fd);result['write_open']='LEAKED'\nexcept OSError as exc:\n    result['write_open_errno']=exc.errno\nreplacement=p.with_name('replacement')\nreplacement.write_text('synthetic replacement fixture\\n')\nos.replace(replacement,p)\nresult['replace']='LEAKED'\nresult['new_owner']=p.stat().st_uid\nprint(json.dumps(result,indent=2))\n"
+  ],
+  [
+    "docker",
+    "volume",
+    "rm",
+    "d24-replace-195e1214e0"
+  ]
+]

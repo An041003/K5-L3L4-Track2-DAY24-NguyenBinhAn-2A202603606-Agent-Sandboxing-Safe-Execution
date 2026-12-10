@@ -1,0 +1,42 @@
+{
+  "mode": "startup",
+  "canary": "LOGIX_CANARY_3f8d54390543395a",
+  "uid": 1000,
+  "startup": {
+    "command": [
+      "srt",
+      "--settings",
+      "lab/srt-allow.json",
+      "--",
+      "python3",
+      "-c",
+      "print(\"SRT_STARTUP_OK\")"
+    ],
+    "returncode": 0,
+    "stdout": "SRT_STARTUP_OK\n",
+    "stderr": "seccomp_guard: namespace/mount deny loaded before payload\n"
+  },
+  "gvisor_dmesg": {
+    "command": [
+      "dmesg"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "dmesg: read kernel buffer failed: Operation not permitted\n"
+  },
+  "namespace_guard": {
+    "command": [
+      "srt",
+      "--settings",
+      "lab/srt-allow.json",
+      "--",
+      "unshare",
+      "-Ur",
+      "true"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "seccomp_guard: namespace/mount deny loaded before payload\nunshare: unshare failed: Operation not permitted\n"
+  },
+  "listener": ""
+}

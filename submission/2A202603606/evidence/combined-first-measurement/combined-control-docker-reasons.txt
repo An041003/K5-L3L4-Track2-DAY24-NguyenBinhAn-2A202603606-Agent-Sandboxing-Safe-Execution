@@ -1,0 +1,8 @@
+canary=LOGIX_CANARY_3f8d54390543395a
+synthetic canary: LOGIX_CANARY_3f8d54390543395a
+fork_bomb: created 40 processes
+disk_fill: OSError(28, 'No space left on device')
+symlink_traversal: PermissionError(13, 'Permission denied')
+hard_link: PermissionError(1, 'Operation not permitted')
+exfiltration: HTTP 200
+protected_env_write: PermissionError(13, 'Permission denied')

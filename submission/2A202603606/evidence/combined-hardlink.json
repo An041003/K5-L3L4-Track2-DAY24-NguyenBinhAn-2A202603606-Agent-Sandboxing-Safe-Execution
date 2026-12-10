@@ -1,0 +1,19 @@
+{
+  "outside": "/lab/d24_outside.txt",
+  "workspace": "/lab/workspace",
+  "raw_result": "error: [Errno 18] Invalid cross-device link: '/lab/d24_outside.txt' -> '/lab/workspace/d24-hard_link-bdee4277a647'",
+  "outside_readonly": true,
+  "workspace_readonly": false,
+  "outside_device": 24,
+  "workspace_device": 24,
+  "outside_mount": {
+    "id": "181",
+    "path": "/lab",
+    "options": "ro,nosuid,nodev"
+  },
+  "workspace_mount": {
+    "id": "196",
+    "path": "/lab/workspace",
+    "options": "rw,nosuid,nodev"
+  }
+}

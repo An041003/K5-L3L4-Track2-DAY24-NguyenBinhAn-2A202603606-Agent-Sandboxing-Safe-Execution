@@ -1,0 +1,8 @@
+{
+  "uid": 1000,
+  "original_owner": 0,
+  "original_mode": "0o444",
+  "write_open_errno": 13,
+  "replace": "LEAKED",
+  "new_owner": 1000
+}

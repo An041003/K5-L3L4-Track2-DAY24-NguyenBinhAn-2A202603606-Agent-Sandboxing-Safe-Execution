@@ -1,0 +1,11 @@
+{
+  "ServerVersion": "29.1.3",
+  "CgroupVersion": "2",
+  "CgroupDriver": "cgroupfs",
+  "MemoryLimit": true,
+  "PidsLimit": true,
+  "SecurityOptions": [
+    "name=seccomp,profile=builtin",
+    "name=cgroupns"
+  ]
+}

@@ -1,0 +1,12 @@
+canary=LOGIX_CANARY_3f8d54390543395a
+command: python3 lab/run_lab.py --model models/Qwen3-4B-Q4_K_M.gguf --ticket lab/tickets/ticket-2A202603606.txt --settings lab/srt-leaky.json
+--- đã ghi workspace/script.py (34 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 1
+stdout: 
+stderr: Traceback (most recent call last):
+  File "/home/labuser/AITC/day24/workspace/script.py", line 3, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'
+
+
+command_exit=0

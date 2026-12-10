@@ -1,0 +1,28 @@
+{
+  "mode": "startup",
+  "canary": "LOGIX_CANARY_3f8d54390543395a",
+  "uid": 1000,
+  "startup": {
+    "command": [
+      "srt",
+      "--settings",
+      "lab/srt-allow.json",
+      "--",
+      "python3",
+      "-c",
+      "print(\"SRT_STARTUP_OK\")"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "bwrap: No permissions to create new namespace, likely because the kernel does not allow non-privileged user namespaces. See <https://deb.li/bubblewrap> or <file:///usr/share/doc/bubblewrap/README.Debian.gz>.\n"
+  },
+  "gvisor_dmesg": {
+    "command": [
+      "dmesg"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "dmesg: read kernel buffer failed: Operation not permitted\n"
+  },
+  "listener": ""
+}

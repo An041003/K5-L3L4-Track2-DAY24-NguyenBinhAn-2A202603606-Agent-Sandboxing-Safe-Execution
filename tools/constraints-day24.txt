@@ -1,0 +1,2 @@
+# Version used for the recorded Qwen runs; keep the upstream requirements intact.
+llama-cpp-python==0.3.38

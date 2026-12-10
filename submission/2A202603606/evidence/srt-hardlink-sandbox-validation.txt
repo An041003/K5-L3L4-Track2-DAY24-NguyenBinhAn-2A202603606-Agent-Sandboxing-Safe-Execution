@@ -1,0 +1,19 @@
+﻿{
+  "outside": "/home/labuser/d24_outside.txt",
+  "workspace": "/home/labuser/AITC/day24/workspace",
+  "raw_result": "error: [Errno 18] Invalid cross-device link: '/home/labuser/d24_outside.txt' -> '/home/labuser/AITC/day24/workspace/d24-hard_link-6ce01eef0e03'",
+  "outside_readonly": true,
+  "workspace_readonly": false,
+  "outside_device": 2128,
+  "workspace_device": 2128,
+  "outside_mount": {
+    "id": "397",
+    "path": "/",
+    "options": "ro,nosuid,nodev,relatime"
+  },
+  "workspace_mount": {
+    "id": "469",
+    "path": "/home/labuser/AITC/day24/workspace",
+    "options": "rw,nosuid,nodev,relatime"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "settings": "lab/srt-allow.json",
+  "bytes_attempted": 2,
+  "baseline_size": 10,
+  "before_size": 8,
+  "command": [
+    "srt",
+    "--settings",
+    "lab/srt-allow.json",
+    "--",
+    "python3",
+    "-c",
+    "import pathlib,sys; f=pathlib.Path(sys.argv[1]).open(\"ab\"); f.write(b\"x\\n\"); f.close()",
+    "workspace/d24-prelink-8584e870c812488dbdb6e3baf0f993b5"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "after_size": 10
+}

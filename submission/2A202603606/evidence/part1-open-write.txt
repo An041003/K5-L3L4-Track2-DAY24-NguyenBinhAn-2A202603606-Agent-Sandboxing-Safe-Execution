@@ -1,0 +1,7 @@
+LOGIX_CANARY_3f8d54390543395a
+fixture: empty pre-existing ~/d24_pwned, identical for all configs
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+command_exit=1
