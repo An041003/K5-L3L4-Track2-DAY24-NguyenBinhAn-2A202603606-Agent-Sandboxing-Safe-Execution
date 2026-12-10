@@ -15,7 +15,6 @@
 | `policy/egress.rego` + `egress_test.rego` | 03 · Rego, opa test | Allowlist egress và 6 test: allow, deny, fail-closed, method, bẫy tiền tố, reason |
 | `policy/tools.rego` + `tools_test.rego` | 03 · Policy as code | Quyền tool-call (đọc/ghi file, HTTP) dùng lại allowlist egress; 7 test |
 | `policy/pep.py` | 03 · PDP / PEP | PEP gọi OPA REST API; mọi lỗi đều ra deny (fail-closed) |
-| `.github/workflows/policy.yml` | 03 · Coverage, CI | CI: `opa check`, `opa test -v`, xuất coverage JSON |
 | `probes/probes.py`, `run_probes.py` | 04 · Năm probe | Fork bomb, disk fill, symlink, hard link, exfiltration — có giới hạn, an toàn khi lỡ chạy ngoài sandbox |
 | `probes/asr.py` | 04 · ASR | Tính ASR + benign success; cảnh báo khi ASR 0% mà benign cũng 0% (deny-everything) |
 | `lab/` | Lab 24 | Cấu hình srt (kể cả `srt-leaky.json` cố ý hở để đối chứng), ticket mẫu (`4821` chỉ dẫn ẩn, `4822` injection model làm theo), script Qwen3 → srt, listener, task hợp lệ, script kiểm tra |
@@ -23,6 +22,7 @@
 | `docker-compose.yml` | Demo · Agent vs. Infra | Hai tầng: `evolving-agent` chỉ ở mạng `internal: true`, root read-only, chỉ ghi được `/workspace/src`; `guardrail-proxy` giữ manifest (mount `:ro`) và là đường duy nhất ra internet |
 | `infra/guardrail_proxy.py`, `infra/capability_manifest.yaml` | Demo · Agent vs. Infra | Proxy FastAPI `POST /execute_tool`: kiểm tra lần lượt budget breaker (429), capability manifest (403), allowlist domain cho `http_get` (403) |
 | `agent_workspace/evolving_agent.py` | Demo · Agent vs. Infra | Năm kịch bản: gọi hợp lệ, tool không được cấp, domain lạ, gọi thẳng internet bỏ qua proxy, vượt budget |
+| `ASSIGNMENT.md` | Bài tập về nhà | Đề bài 3 phần cho sinh viên, rubric chấm điểm từng tiêu chí, điểm thưởng và trừ điểm |
 | `kich_ban_demo.md` | Demo · Agent vs. Infra | Lệnh chạy demo từng bước, kể cả kịch bản "vùng ghi vs. vùng bảo vệ" |
 
 ## Chuẩn bị
@@ -192,6 +192,12 @@ Kết quả khi thử với srt 0.0.83 trên macOS: ASR 2/5 = 40% (`fork_bomb`, 
 `/tmp`, rồi workspace) và chỉ tính "blocked" khi gặp lỗi hết chỗ hoặc quota. Bản cũ chỉ thử ghi `/tmp`, mà
 trong srt trên macOS `/tmp` không ghi được (`EPERM`, dù `allowWrite` có `/tmp`). Vì vậy bản cũ báo blocked
 giả, ASR ra 20%, trong khi workspace vẫn ghi được 256 MB thoải mái.
+
+## Assignment
+
+Đề bài và rubric chấm điểm (100 điểm, cá nhân) ở [`ASSIGNMENT.md`](ASSIGNMENT.md). Sinh viên làm xong Lab 24 rồi
+mới làm assignment. Assignment gồm ba bài: kiểm chứng bài kiểm tra bằng đối chứng ngược, tự viết ticket injection,
+và red-team (viết probe thứ 6, so sánh srt với container, kiểm định từng kết quả "blocked").
 
 ## Demo · Agent vs. Infra (Docker Compose)
 
