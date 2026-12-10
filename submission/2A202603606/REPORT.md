@@ -136,4 +136,4 @@ SRT để lọt 40 process và 80 MiB disk vì không có quota tài nguyên. Do
 
 Mutation chỉ thực hiện trên bản sao policy: bỏ default ở [egress](evidence/opa-mutation-egress.txt) làm `test_deny_missing_host` đỏ; bỏ default ở [tools](evidence/opa-mutation-tools.txt) làm `test_unknown_tool_denied` đỏ. Mỗi lần còn 12/13 PASS và 1/13 FAIL như dự kiến. Policy gốc, `lab/run_lab.py` và `lab/check_part1.sh` được giữ nguyên.
 
-Kiểm tra trước khi nộp: [final-checks.txt](evidence/final-checks.txt), [audit.txt](evidence/audit.txt). Nhánh làm bài là `assignment/2A202603606`; chưa commit/push hay nộp LMS.
+Kiểm tra trước khi nộp: [final-checks.txt](evidence/final-checks.txt), [audit.txt](evidence/audit.txt). Đã đồng bộ và push lên cả hai nhánh `main` và `assignment/2A202603606` trên repo cá nhân.
