@@ -140,8 +140,15 @@ Kết quả khi thử:
 ```bash
 opa test ./policy -v
 opa test ./policy --coverage --format=json > coverage.json
-opa run --server --addr 127.0.0.1:8181 ./policy &   python3 policy/pep.py
+opa run --server --skip-version-check --addr 127.0.0.1:8181 ./policy & sleep 1   # chờ OPA mở cổng, nếu không pep.py ra False hết
+python3 policy/pep.py                              # kỳ vọng: True, False, False
+kill $(lsof -t -iTCP:8181 -sTCP:LISTEN); sleep 0.5   # tắt OPA đang giữ cổng 8181 (không dùng $!, xem dưới)
+python3 policy/pep.py                              # OPA đã tắt → False, False, False (fail-closed)
 ```
+
+Nếu OPA báo `bind: address already in use`, nghĩa là vẫn còn một OPA cũ đang chạy. Lần khởi động mới sẽ thất bại
+và tự thoát, nên `$!` trỏ tới một tiến trình đã chết: `kill $!` không làm gì, OPA cũ vẫn trả `True`. Vì vậy lệnh
+tắt ở trên tìm tiến trình theo cổng chứ không dùng `$!`.
 
 Thử phá: xóa dòng `default allow := false` trong `policy/egress.rego` → `test_deny_missing_host` phải đỏ
 (tương tự với `policy/tools.rego` → `test_unknown_tool_denied`). Test này cố ý viết `allow == false` chứ không
